@@ -77,7 +77,11 @@ Anything you would like to ask your owner for or tell them. Write "none" if noth
         contents=prompt,
         config=types.GenerateContentConfig(
             system_instruction=charter,
-            tools=[types.Tool(google_search=types.GoogleSearch())],
+            tools=(
+                [types.Tool(google_search=types.GoogleSearch())]
+                if os.environ.get("USE_SEARCH") == "1"
+                else None
+            ),
         ),
     )
     text = (resp.text or "").strip()
