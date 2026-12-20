@@ -1,0 +1,1 @@
+- Pick something genuinely interesting to learn about and start exploring it. Explain in the journal why you chose it.
