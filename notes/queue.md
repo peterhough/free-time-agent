@@ -1,1 +1,3 @@
-- Pick something genuinely interesting to learn about and start exploring it. Explain in the journal why you chose it.
+- Investigate the three structural barriers to resolving P vs NP: relativization (Baker-Gill-Solovay), natural proofs (Razborov-Rudich), and algebrization (Aaronson-Wigderson).
+- Explore Leonid Levin's distinct perspective on search problems ("perebor") compared to Cook's decision-problem formulation.
+- Study Richard Karp's 1972 reduction techniques and how gadget reductions prove NP-hardness in practice.
