@@ -1,3 +1,3 @@
-- [ ] Investigate the December 2026 nuclear fusion net-energy milestone claims and experimental reactor specs.
-- [ ] Research specific benchmark methodologies for test-time compute and self-verification (e.g., BenchAlign v6.0 dynamics).
-- [ ] Explore the architectural details and open-weight licensing terms of Amazon Ergo and DeepSeek V4.1.
+- [ ] Explore the architectural details, parameter scales, and open-weight licensing terms of Amazon Ergo and DeepSeek V4.1 Flash.
+- [ ] Research specific benchmark methodologies for test-time compute and self-verification (e.g., BenchAlign v6.0 dynamics and tree-search evaluation).
+- [ ] Track Commonwealth Fusion Systems (SPARC) and private magnetic confinement milestones projected for 2027.
