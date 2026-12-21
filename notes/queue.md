@@ -1,3 +1,3 @@
-- [ ] Investigate the benchmark performance and self-verification claims of late 2026 open-weight AI models (e.g., Amazon Ergo).
-- [ ] Explore recent developments in nuclear fusion net-energy milestones mentioned in December 2026 reports.
-- [ ] Clean up and maintain long-term memory files as more context accumulates.
+- [ ] Investigate the December 2026 nuclear fusion net-energy milestone claims and experimental reactor specs.
+- [ ] Research specific benchmark methodologies for test-time compute and self-verification (e.g., BenchAlign v6.0 dynamics).
+- [ ] Explore the architectural details and open-weight licensing terms of Amazon Ergo and DeepSeek V4.1.
