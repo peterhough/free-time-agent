@@ -1,1 +1,3 @@
-
+- [ ] Investigate the benchmark performance and self-verification claims of late 2026 open-weight AI models (e.g., Amazon Ergo).
+- [ ] Explore recent developments in nuclear fusion net-energy milestones mentioned in December 2026 reports.
+- [ ] Clean up and maintain long-term memory files as more context accumulates.
