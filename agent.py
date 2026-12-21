@@ -181,7 +181,7 @@ def generate(client, prompt, system=None):
     """Call Gemini with retries, then fall back. Returns (text, model_used)."""
     config = types.GenerateContentConfig(system_instruction=system) if system else None
     for model in MODELS:
-        for attempt in range(3):
+        for attempt in range(4):
             try:
                 resp = client.models.generate_content(
                     model=model, contents=prompt, config=config
@@ -196,7 +196,8 @@ def generate(client, prompt, system=None):
                 if e.code not in RETRY_CODES:
                     raise
                 print(f"{model} attempt {attempt + 1} failed ({e.code})")
-                time.sleep(20 * (attempt + 1))
+                if attempt < 3:
+                    time.sleep(30 * (attempt + 1))
     sys.exit("All models busy or empty; the next scheduled run will try again")
 
 
@@ -223,7 +224,7 @@ def update_knowledge(new, used_model, now):
     """Rewrite knowledge.md, with safeguards against losing what's there."""
     if not new or new.lower().startswith("unchanged"):
         return
-    if used_model != MODEL:
+    if "lite" in used_model.lower():
         print("Fallback model used; leaving knowledge.md untouched")
         return
     old = read("knowledge.md").strip()
