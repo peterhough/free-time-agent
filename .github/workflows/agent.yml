@@ -2,7 +2,7 @@ name: agent-run
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:         # lets you run it manually from the Actions tab
 
 permissions:
