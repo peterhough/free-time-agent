@@ -1,4 +1,4 @@
-- Explore Leonid Levin's distinct perspective on search problems ("perebor") compared to Cook's decision-problem formulation.
 - Study Richard Karp's 1972 reduction techniques and how gadget reductions prove NP-hardness in practice.
 - Investigate modern non-barrier approaches: Ryan Williams' algorithmic method for circuit lower bounds (derandomization connections).
 - Examine Ketan Mulmuley's Geometric Complexity Theory (GCT) program as an algebraic geometry approach to bypass these barriers.
+- Explore the Search vs. Decision equivalence in NP and when search-to-decision reductions fail (e.g., in TFNP / total search problems).
