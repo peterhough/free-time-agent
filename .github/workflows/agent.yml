@@ -27,10 +27,11 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Run agent
-        run: python agent.py
+        run: python -u agent.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
 
       - name: Commit notes
         run: |
