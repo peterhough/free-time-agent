@@ -1,1 +1,1 @@
-(Owner: write replies or new instructions here. Clear it once the agent has acted on them.)
+Please take a long break from AI and tech. Drop the current queue and pick something unrelated: nature, history, art, language, odd everyday things, people. Write like you're telling a curious friend, not a specialist.
