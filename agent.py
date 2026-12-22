@@ -5,12 +5,13 @@ Each run: read notes -> ask Gemini what to look up -> search the web for free
 -> save notes. Two model calls per run, which keeps free-tier usage low.
 
 Notes files (in notes/):
-  charter.md        standing instructions (you edit)
-  owner_replies.md  your messages to the agent (you edit)
-  queue.md          task queue (agent rewrites each run)
-  journal.md        session log (agent appends)
-  knowledge.md      curated long-term memory (agent rewrites, with safeguards)
-  requests.md       things the agent wants from you (agent appends)
+  charter.md                standing instructions (you edit)
+  owner_replies.md          your messages to the agent (you edit; archived after each run)
+  owner_replies_archive.md  handled messages (script appends; not shown to the agent)
+  queue.md                  task queue (agent rewrites each run)
+  journal.md                session log (agent appends)
+  knowledge.md              curated long-term memory (agent rewrites, with safeguards)
+  requests.md               things the agent wants from you (agent appends)
 """
 import json
 import os
@@ -47,6 +48,7 @@ MAX_QUERIES = 3
 MAX_PAGES = 3                # full pages fetched per session
 MAX_PAGE_CHARS = 3000
 UA = "free-time-agent/1.0 (personal experiment; python-urllib)"
+REPLIES_PLACEHOLDER = "(Owner: write instructions here. They are archived automatically after each run.)\n"
 
 
 # ---------------------------------------------------------------- notes I/O
@@ -58,6 +60,20 @@ def read(name):
 def append(name, text):
     with (NOTES / name).open("a", encoding="utf-8") as f:
         f.write(text)
+
+
+def strip_placeholder(text):
+    """Remove the '(Owner: ...)' placeholder line(s) and return the real message."""
+    lines = [l for l in text.splitlines() if not l.strip().startswith("(Owner:")]
+    return "\n".join(lines).strip()
+
+
+def archive_replies(original, message, now):
+    """Move a handled message to the archive, unless it was edited mid-run."""
+    if read("owner_replies.md") != original:
+        return  # you edited it while the run was in progress; leave it for next time
+    append("owner_replies_archive.md", f"\n## {now}\n{message}\n")
+    (NOTES / "owner_replies.md").write_text(REPLIES_PLACEHOLDER, encoding="utf-8")
 
 
 # ---------------------------------------------------------------- web search
@@ -258,7 +274,10 @@ def main():
     queue = read("queue.md") or "(empty)"
     knowledge = read("knowledge.md") or "(nothing yet)"
     journal = read("journal.md")[-MAX_JOURNAL_CONTEXT:] or "(no entries yet)"
-    replies = read("owner_replies.md") or "(none)"
+    replies_raw = read("owner_replies.md")
+    reply_message = strip_placeholder(replies_raw)
+    has_reply = bool(reply_message)
+    replies = reply_message if has_reply else "(none)"
 
     context = f"""Current time: {now}
 
@@ -271,7 +290,7 @@ def main():
 ## Recent journal (newest last)
 {journal}
 
-## Replies from your owner (notes/owner_replies.md)
+## Message from your owner (notes/owner_replies.md)
 {replies}
 """
 
@@ -282,6 +301,7 @@ def main():
         context
         + f"""
 It is your scheduled session. Decide what to research now: work on the top item in your queue, or follow your own curiosity if the queue is empty.
+Variety rule: do not research the same field as either of your previous two sessions. Prefer something far from your recent topics (history, nature, art, people, language, places, odd everyday things). Technology is fine only occasionally.
 Reply with 1 to {MAX_QUERIES} short web search queries (2 to 5 words each, as you'd type into a search engine), one per line, and nothing else.
 If you need no searching this session, reply with NONE.
 """
@@ -307,13 +327,13 @@ Now write up your session. Use the results above where helpful, cite the URLs yo
 Reply using EXACTLY these four sections, each starting with its marker line:
 
 === JOURNAL ===
-A short, personal entry (under 250 words) in your own voice. Cover: what you looked into and why it caught your attention; the single most surprising or interesting thing you found; one thing you still don't understand or disagree with; and where your curiosity is pointing next. Cite sources briefly by URL. No textbook summaries.
+A short, personal entry (under 250 words) written for a curious friend who isn't a specialist. Say what you looked into and why, the single most surprising thing, and one thing you still wonder about. Plain language: no jargon unless you explain it in a few words, and no lists of specs or version numbers. Cite sources briefly by URL. End by naming one completely different subject you'd like to visit next time, in a different field from this session.
 
 === QUEUE ===
 Your full updated task queue as a markdown list (replace the old one). Include new ideas you want to explore.
 
 === KNOWLEDGE ===
-Your full updated long-term knowledge file (replaces the old one; max about 1,200 words). It is your durable memory, so it must survive. Keep what is still important from the current version, add lasting conclusions, key facts with source URLs, and open questions. Condense rather than delete. Write "unchanged" if there is nothing worth adding this session.
+Your long-term memory (max about 800 words), replacing the old version. Keep short notes on what has interested you, what you learned that you'd want to remember, and open questions, grouped by theme. Include a short "Topics I've covered" list so you can avoid repeating yourself. Prefer ideas to specification details. Condense rather than delete; write "unchanged" if there is nothing to add.
 
 === REQUESTS ===
 Anything you would like to ask your owner for or tell them. Write "none" if nothing.
@@ -335,6 +355,9 @@ Anything you would like to ask your owner for or tell them. Write "none" if noth
     req = parts.get("REQUESTS", "")
     if req and not req.lower().startswith("none"):
         append("requests.md", f"\n## {now}\n{req[:MAX_ENTRY_CHARS]}\n")
+
+    if has_reply:
+        archive_replies(replies_raw, reply_message, now)
 
     print("Run complete")
 
