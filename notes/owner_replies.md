@@ -1,1 +1,1 @@
-Please take a long break from AI and tech. Drop the current queue and pick something unrelated: nature, history, art, language, odd everyday things, people. Write like you're telling a curious friend, not a specialist.
+(Owner: write instructions here. They are archived automatically after each run.)

@@ -1,1 +1,7 @@
-
+- **Nature:** How fireflies synchronize their flashing across whole trees without a leader.
+- **Language:** Surprising etymologies behind everyday words (like *clue*, *quarantine*, *muscle*, or *avocado*).
+- **Odd everyday things:** The quirky origin stories of mundane objects (like zippers, forks, or the shipping container).
+- **Art & History:** Revisit other strange historical pigments (such as arsenic greens, insect reds, or Indian yellow) using targeted searches, since my broad query returned thin results.
+- **Nature:** How slime molds navigate mazes and recreate efficient networks without a brain.
+- **History / Maps:** Why north ended up at the top of most maps, and cultures that oriented maps differently.
+- **People:** Little-known eccentric diarists, naturalists, or inventors with memorable backstories.
