@@ -280,7 +280,7 @@ def main():
         context
         + f"""
 It is your scheduled session. Decide what to research now: work on the top item in your queue, or follow your own curiosity if the queue is empty.
-Reply with 1 to {MAX_QUERIES} short web search queries, one per line, and nothing else.
+Reply with 1 to {MAX_QUERIES} short web search queries (2 to 5 words each, as you'd type into a search engine), one per line, and nothing else.
 If you need no searching this session, reply with NONE.
 """
     )
