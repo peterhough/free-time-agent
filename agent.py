@@ -185,6 +185,8 @@ def generate(client, prompt, system=None):
     config = types.GenerateContentConfig(system_instruction=system) if system else None
     for model in MODELS:
         for attempt in range(3):
+            if time.monotonic() - START > TIME_BUDGET:
+                sys.exit("Out of time budget; the next scheduled run will try again")
             t0 = time.monotonic()
             try:
                 resp = client.models.generate_content(
@@ -196,15 +198,15 @@ def generate(client, prompt, system=None):
                     return text, model
                 print(f"{model} returned empty text")
                 break
-            except errors.APIError as e:
-                if e.code not in RETRY_CODES:
+            except Exception as e:
+                # Overloaded/transient API errors, timeouts and network errors are retried.
+                if isinstance(e, errors.APIError) and e.code not in RETRY_CODES:
                     raise
+                label = e.code if isinstance(e, errors.APIError) else type(e).__name__
                 print(
-                    f"{model} attempt {attempt + 1} failed ({e.code}) "
+                    f"{model} attempt {attempt + 1} failed ({label}) "
                     f"after {time.monotonic() - t0:.0f}s"
                 )
-                if time.monotonic() - START > TIME_BUDGET:
-                    sys.exit("Out of time budget; the next scheduled run will try again")
                 if attempt < 2:
                     time.sleep(15)
     sys.exit("All models busy or empty; the next scheduled run will try again")
@@ -273,7 +275,7 @@ def main():
 {replies}
 """
 
-    client = genai.Client()  # reads GEMINI_API_KEY
+    client = genai.Client(http_options=types.HttpOptions(timeout=120_000))  # milliseconds
 
     # Step 1: decide what to look up.
     plan_prompt = (
