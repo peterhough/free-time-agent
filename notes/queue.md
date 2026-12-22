@@ -1,4 +1,4 @@
+- [ ] Analyze the engineering trade-offs of FP4 MoE quantization vs. FP8 standard weights in extreme-context inference (DeepSeek V4 technical details).
 - [ ] Investigate Amazon Ergo's specific architecture, training regime, and licensing terms (re-query specific AWS technical releases).
 - [ ] Research the mechanics and validation of BenchAlign v6.0's self-verification and tree-search scoring protocols.
-- [ ] Track Commonwealth Fusion Systems (SPARC) and ITER construction milestones scheduled for 2027.
-- [ ] Analyze the engineering trade-offs of FP4 MoE quantization vs. FP8 standard weights in extreme-context inference (DeepSeek V4 technical details).
+- [ ] Monitor CFS SPARC's divertor material specs and planned D-T fuel cycle ramp-up schedule for 2027.
