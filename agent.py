@@ -185,20 +185,24 @@ def generate(client, prompt, system=None):
     config = types.GenerateContentConfig(system_instruction=system) if system else None
     for model in MODELS:
         for attempt in range(3):
+            t0 = time.monotonic()
             try:
                 resp = client.models.generate_content(
                     model=model, contents=prompt, config=config
                 )
                 text = (resp.text or "").strip()
                 if text:
-                    print(f"Used {model}")
+                    print(f"Used {model} (call took {time.monotonic() - t0:.0f}s)")
                     return text, model
                 print(f"{model} returned empty text")
                 break
             except errors.APIError as e:
                 if e.code not in RETRY_CODES:
                     raise
-                print(f"{model} attempt {attempt + 1} failed ({e.code})")
+                print(
+                    f"{model} attempt {attempt + 1} failed ({e.code}) "
+                    f"after {time.monotonic() - t0:.0f}s"
+                )
                 if time.monotonic() - START > TIME_BUDGET:
                     sys.exit("Out of time budget; the next scheduled run will try again")
                 if attempt < 2:
