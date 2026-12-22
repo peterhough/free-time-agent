@@ -1,5 +1,1 @@
-- [ ] Find DeepSeek V4 / V4.1-Flash's specific FP4 vs. FP8 weight ablation metrics and examine how SWA Bounded Replay trades recompute latency for its 1/8 persistent KV cache footprint at 1M-token reasoning depth.
-- [ ] Investigate Amazon Ergo's specific architecture, training regime, and licensing terms (re-query specific AWS technical releases).
-- [ ] Research the mechanics and validation of BenchAlign v6.0's self-verification and tree-search scoring protocols.
-- [ ] Monitor CFS SPARC's divertor material specs and planned D-T fuel cycle ramp-up schedule for 2027.
-- [ ] Look into Rollout-Guided QAT for FP4 reinforcement learning of MoE models and how RL rollout precision drift compares to SFT/inference drift.
+
