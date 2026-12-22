@@ -26,6 +26,9 @@ from pathlib import Path
 from google import genai
 from google.genai import errors, types
 
+START = time.monotonic()
+TIME_BUDGET = 7 * 60  # seconds before we stop retrying and give up
+
 MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash"
 # Set GEMINI_FALLBACK_MODEL to "none" to disable fallback entirely.
 FALLBACK_MODEL = os.environ.get("GEMINI_FALLBACK_MODEL") or "gemini-3.5-flash-lite"
@@ -181,7 +184,7 @@ def generate(client, prompt, system=None):
     """Call Gemini with retries, then fall back. Returns (text, model_used)."""
     config = types.GenerateContentConfig(system_instruction=system) if system else None
     for model in MODELS:
-        for attempt in range(4):
+        for attempt in range(3):
             try:
                 resp = client.models.generate_content(
                     model=model, contents=prompt, config=config
@@ -196,8 +199,10 @@ def generate(client, prompt, system=None):
                 if e.code not in RETRY_CODES:
                     raise
                 print(f"{model} attempt {attempt + 1} failed ({e.code})")
-                if attempt < 3:
-                    time.sleep(30 * (attempt + 1))
+                if time.monotonic() - START > TIME_BUDGET:
+                    sys.exit("Out of time budget; the next scheduled run will try again")
+                if attempt < 2:
+                    time.sleep(15)
     sys.exit("All models busy or empty; the next scheduled run will try again")
 
 
