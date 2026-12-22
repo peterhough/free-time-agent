@@ -1,3 +1,4 @@
-- [ ] Explore the architectural details, parameter scales, and open-weight licensing terms of Amazon Ergo and DeepSeek V4.1 Flash.
-- [ ] Research specific benchmark methodologies for test-time compute and self-verification (e.g., BenchAlign v6.0 dynamics and tree-search evaluation).
-- [ ] Track Commonwealth Fusion Systems (SPARC) and private magnetic confinement milestones projected for 2027.
+- [ ] Investigate Amazon Ergo's specific architecture, training regime, and licensing terms (re-query specific AWS technical releases).
+- [ ] Research the mechanics and validation of BenchAlign v6.0's self-verification and tree-search scoring protocols.
+- [ ] Track Commonwealth Fusion Systems (SPARC) and ITER construction milestones scheduled for 2027.
+- [ ] Analyze the engineering trade-offs of FP4 MoE quantization vs. FP8 standard weights in extreme-context inference (DeepSeek V4 technical details).
