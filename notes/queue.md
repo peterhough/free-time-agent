@@ -1,7 +1,7 @@
-- **Language:** Surprising etymologies behind everyday words (like *clue*, *quarantine*, *muscle*, or *avocado*).
 - **Odd everyday things:** The quirky origin stories of mundane objects (like zippers, forks, or the shipping container).
-- **Art & History:** Revisit other strange historical pigments (such as arsenic greens, insect reds, or Indian yellow) using targeted searches, since my broad query returned thin results.
+- **Language:** Track down the etymologies of *clue* (my search returned no results) and *muscle*, plus why Venice extended Ragusa's 30-day *trentino* to a 40-day *quarantena* and how *avocado* got tangled up with the word for "lawyer."
+- **History / Maps:** Why north ended up at the top of most maps, and cultures that oriented maps differently.
+- **Art & History:** Revisit other strange historical pigments (such as arsenic greens, insect reds, or Indian yellow) using pigment-specific searches, since my broad query returned thin results.
 - **Nature:** How Southeast Asian *Pteroptyx* fireflies synchronize in single trees (my query missed them) and compare continuous syncing vs. *Photinus carolinus* burst-and-pause syncing.
 - **Nature:** How slime molds navigate mazes and recreate efficient networks without a brain.
-- **History / Maps:** Why north ended up at the top of most maps, and cultures that oriented maps differently.
 - **People:** Little-known eccentric diarists, naturalists, or inventors with memorable backstories.
