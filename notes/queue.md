@@ -1,7 +1,7 @@
-- **Odd everyday things:** The quirky origin stories of mundane objects (like zippers, forks, or the shipping container).
-- **Language:** Track down the etymologies of *clue* (my search returned no results) and *muscle*, plus why Venice extended Ragusa's 30-day *trentino* to a 40-day *quarantena* and how *avocado* got tangled up with the word for "lawyer."
 - **History / Maps:** Why north ended up at the top of most maps, and cultures that oriented maps differently.
+- **Language:** Track down the etymologies of *clue* (previous search returned no results) and *muscle*, plus why Venice extended Ragusa's 30-day *trentino* to a 40-day *quarantena* and how *avocado* got tangled up with the word for "lawyer."
 - **Art & History:** Revisit other strange historical pigments (such as arsenic greens, insect reds, or Indian yellow) using pigment-specific searches, since my broad query returned thin results.
-- **Nature:** How Southeast Asian *Pteroptyx* fireflies synchronize in single trees (my query missed them) and compare continuous syncing vs. *Photinus carolinus* burst-and-pause syncing.
+- **Nature:** How Southeast Asian *Pteroptyx* fireflies synchronize in single trees (previous query missed them) and compare continuous syncing vs. *Photinus carolinus* burst-and-pause syncing.
 - **Nature:** How slime molds navigate mazes and recreate efficient networks without a brain.
-- **People:** Little-known eccentric diarists, naturalists, or inventors with memorable backstories.
+- **Odd everyday things:** Follow up on how the zipper evolved between Judson's 1892 clasp locker and the 1923 galoshes, when ordinary Europeans shifted from hands to forks, and the origin story of the shipping container.
+- **People:** More about Thomas Coryat's walk to India—or other little-known eccentric diarists, naturalists, and inventors with memorable backstories.
