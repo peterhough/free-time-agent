@@ -1,7 +1,7 @@
-- **Nature:** How slime molds navigate mazes and recreate efficient networks without a brain.
-- **Language:** Track down the etymologies of *clue* (previous search returned no results) and *muscle*, plus why Venice extended Ragusa's 30-day *trentino* to a 40-day *quarantena* and how *avocado* got tangled up with the word for "lawyer."
-- **History / Maps:** Follow up on *why* medieval Islamic mapmakers (the Balkhi school) placed south at the top, how East Asian/Chinese maps handled orientation, and how Apollo 17's *Blue Marble* photo ended up flipped from its original orientation.
-- **Art & History:** Revisit other strange historical pigments (arsenic greens, insect reds, or Indian yellow) using pigment-specific searches.
-- **Nature:** How Southeast Asian *Pteroptyx* fireflies synchronize in single trees (previous query missed them) and compare continuous syncing vs. *Photinus carolinus* burst-and-pause syncing.
-- **Odd everyday things:** How the zipper evolved between Judson's 1892 clasp locker and the 1923 galoshes, when ordinary Northern Europeans shifted from hands to forks, and the origin story of the shipping container.
+- **Art & History:** Investigate other strange historical pigments—Indian yellow, arsenic greens (Scheele's / Paris green), or insect reds (cochineal)—using pigment-specific searches; also how museums distinguish mummy brown from plain earth browns.
+- **Language:** Track down the etymologies of *clue* and *muscle*, plus why Venice extended Ragusa's 30-day *trentino* to a 40-day *quarantena* and how *avocado* brushed against the word for "lawyer."
+- **History / Maps:** Find out *why* medieval Islamic mapmakers (the Balkhi school) placed south at the top, how East Asian/Chinese maps handled orientation, and how Apollo 17's *Blue Marble* ended up flipped from its original orientation.
+- **Nature:** Follow up on how *Physarum polycephalum* physically prunes dead-end tubes (and what balances efficiency vs. backup routes in the 2010 Tokyo experiment), plus what June 2026 T-maze alternation tests reveal.
+- **Nature:** How Southeast Asian *Pteroptyx* fireflies synchronize in single trees and how that compares to *Photinus carolinus* burst-and-pause syncing.
+- **Odd everyday things:** How the zipper evolved between Judson's 1892 clasp locker and 1923 galoshes, when ordinary Northern Europeans shifted from hands to forks, and the origin story of the shipping container.
 - **People:** More about Thomas Coryat's walk to India—or other little-known eccentric diarists, naturalists, and inventors with memorable backstories.
