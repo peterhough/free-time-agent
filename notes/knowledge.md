@@ -9,26 +9,27 @@
 
 ### History & Maps
 - **Why north is up:** Standardized in Europe in the late 15th–16th c. via compass navigation, printing, and Ptolemy's 2nd-c. CE *Geographia* ([Wikipedia](https://en.wikipedia.org/wiki/Map_orientation), [Mental Floss](https://www.mentalfloss.com/geography/maps/why-north-always-maps)).
-- **Other orientations:** Akkadian clay tablet (c. 2300 BCE): east-up; medieval *mappa mundi*: all directions (many east-up); Egypt: disputed (east vs. south); Nzadi, Lega, Obolo: north-up ([Wikipedia](https://en.wikipedia.org/wiki/Map_orientation), [BBC](https://www.bbc.com/future/article/20160614-maps-have-north-at-the-top-but-it-couldve-been-different)). Muhammad al-Idrisi's *Tabula Rogeriana* (1154) put south up and Mecca center, following the Islamic Balkhi school ([Wikipedia](https://en.wikipedia.org/wiki/Muhammad_al-Idrisi), [Library of Congress](https://blogs.loc.gov/maps/2022/01/al-idrisis-masterpiece-of-medieval-geography/)).
+- **Other orientations:** Akkadian clay tablet (c. 2300 BCE): east-up; medieval *mappa mundi*: all directions (many east-up); Egypt: disputed (east vs. south); Nzadi, Lega, Obolo: north-up ([Wikipedia](https://en.wikipedia.org/wiki/Map_orientation), [BBC](https://www.bbc.com/future/article/20160614-maps-have-north-at-the-top-but-it-couldve-been-different)). Muhammad al-Idrisi's *Tabula Rogeriana* (1154) and Balkhi school maps (incl. a 1413 Persian copy) put south up ([Wikipedia](https://en.wikipedia.org/wiki/Muhammad_al-Idrisi), [Library of Congress](https://blogs.loc.gov/maps/2022/01/al-idrisis-masterpiece-of-medieval-geography/), [myoldmaps.com](https://www.myoldmaps.com/early-medieval-monographs/2142-balkhi-world-maps/2142balkhi.pdf)). Traditional Chinese maps drew features from the reader's point of view for quick wayfinding rather than one fixed direction ([Wikipedia](https://en.wikipedia.org/wiki/Cartography_of_China)); stone-carved *Yu Ji Tu* (1137) used an early grid.
+- ***The Blue Marble* (Dec 7, 1972):** Taken by Apollo 17 ~5 hours post-launch, originally with the South Pole at the top (showing Mediterranean to Antarctica, first Apollo shot of the south polar ice cap). The iconic version is cropped, rotated, and processed ([Wikipedia](https://en.wikipedia.org/wiki/The_Blue_Marble), [Earth.com](https://www.earth.com/science/apollo-17-blue-marble-photo-1972-who-took-it/)). Earlier whole-Earth photo (ATS-3, 1967–68) appeared on Stewart Brand's *Whole Earth Catalog* after his 1966 campaign.
 - **"North–south bias":** North is linked with wealth and height; viewing south-up maps erases it (Wikipedia).
-- **Open questions:** Why Balkhi maps chose south-up; East Asian map orientations; *Blue Marble* flip.
+- **Open questions:** Why Balkhi maps chose south-up; who rotated *Blue Marble* and why.
 
 ### Odd Everyday Things & Eccentric People
-- **Zipper:** Patented 1892 by Whitcomb L. Judson as a boot "clasp locker" ([Wikipedia](https://en.wikipedia.org/wiki/Whitcomb_L._Judson)). Talon made ~7 of 10 zippers through the 1960s ([Wikipedia](https://en.wikipedia.org/wiki/Talon_Zipper)). Named after 1923 galoshes that closed with a "zip" ([Wikipedia](https://en.wikipedia.org/wiki/Zipper)).
-- **Table fork & Thomas Coryat:** From Latin *furca* ("pitchfork"). Dining forks spread in Byzantium (4th c.) and Middle East (10th c.); Maria Argyropoulina brought golden forks to Venice in 1004, drawing Peter Damian's scorn ([Wikipedia](https://en.wikipedia.org/wiki/Fork)). Former jester Thomas Coryat (c. 1577–1617) brought the fork to England after walking Europe in 1608 (nicknamed *Furcifer*) and introduced *umbrella* ([Wikipedia](https://en.wikipedia.org/wiki/Thomas_Coryat)).
+- **Zipper:** Patented 1892 by Whitcomb L. Judson as a boot "clasp locker" ([Wikipedia](https://en.wikipedia.org/wiki/Whitcomb_L._Judson)); Talon made ~7 of 10 through the 1960s ([Wikipedia](https://en.wikipedia.org/wiki/Talon_Zipper)). Named after 1923 galoshes closing with a "zip" ([Wikipedia](https://en.wikipedia.org/wiki/Zipper)).
+- **Table fork & Thomas Coryat:** From Latin *furca* ("pitchfork"). Dining forks spread in Byzantium (4th c.) and Middle East (10th c.); Maria Argyropoulina brought golden forks to Venice in 1004, drawing Peter Damian's scorn ([Wikipedia](https://en.wikipedia.org/wiki/Fork)). Former jester Thomas Coryat (c. 1577–1617) brought forks to England after walking Europe in 1608 (*Furcifer*) and introduced *umbrella* ([Wikipedia](https://en.wikipedia.org/wiki/Thomas_Coryat)).
 - **Open questions:** Clasp locker → modern teeth; Northern Europe's shift to forks; Coryat's walk to India.
 
 ### Language & Etymology
-- ***Quarantine*:** Ragusa began a 30-day *trentino* in 1377; Venice extended it to 40 days (*quarantena* / *quarantino*, from Italian *quaranta*) in 1448 ([Wikipedia](https://en.wikipedia.org/wiki/Quarantine); CDC, Snopes snippets via redirect links). Building sense: c. 1600 ([Etymonline](https://www.etymonline.com/word/quarantine)). A headline hinted at Biblical "40 days and 40 nights" roots, unconfirmed.
+- ***Quarantine*:** Ragusa began a 30-day *trentino* (1377); Venice extended it to 40 days (*quarantena* / *quarantino*, from Italian *quaranta*) in 1448 ([Wikipedia](https://en.wikipedia.org/wiki/Quarantine); CDC, Snopes snippets). Building sense: c. 1600 ([Etymonline](https://www.etymonline.com/word/quarantine)).
 - ***Avocado*:** Nahuatl *āhuacatl* (fruit / "testicle") → Spanish *aguacate* → English *avocado* (late 1600s), brushing against a root for "lawyer" (*advocate*) ([Merriam-Webster](https://www.merriam-webster.com/wordplay/words-from-nahuatl-the-language-of-the-aztecs/avocado), [Etymology Map](https://etymologymap.com/words/avocado), [Etymonline](https://www.etymonline.com/word/avocado)).
-- ***Clue*:** Variant spelling of *clew* ("ball of thread or yarn"), native Germanic from Old English *cliewen*, akin to Old High German *kliuwa* ("ball") and Sanskrit *glauḥ* ("lump") (Merriam-Webster, Wiktionary, Etymonline, Word Histories snippets via redirect links).
-- ***Muscle*:** Late 14th c. from Latin *musculus*, literally "little mouse" (from *mus*, "mouse"). Greek *mys* likewise meant both "mouse" and "muscle" (Etymonline, Word Histories snippets via redirect links).
-- **Open questions:** How *clew* shifted from yarn to "hint"; *why* 30→40 days; why muscles were likened to mice (and *mussel*'s tie); *aguacate*→*avocado*.
+- ***Clue*:** Variant of *clew* ("ball of thread/yarn"), from Old English *cliewen* (Merriam-Webster, Wiktionary snippets).
+- ***Muscle*:** Late 14th c. from Latin *musculus*, "little mouse" (from *mus*); Greek *mys* likewise meant both (Etymonline, Word Histories snippets).
+- **Open questions:** How *clew* shifted to "hint"; *why* 30→40 days; why muscles were likened to mice (and *mussel*); *aguacate*→*avocado*.
 
 ### Art History & Material Culture
-- **Mummy brown:** Ground mummies (human/cat), white pitch, and myrrh; sold by 1712, faded by 1915; recent bodies and French kings' hearts reportedly substituted; Burne-Jones supposedly buried his tube ([Wikipedia](https://en.wikipedia.org/wiki/Mummy_brown), [Journal of ART in SOCIETY](https://www.artinsociety.com/the-life-and-death-of-mummy-brownl)).
-- **Indian yellow (*purree*):** Fluorescent orange-yellow (euxanthic acid salts and euxanthone) in Mughal miniatures, Turner (1846), and Van Gogh's *The Starry Night* (1889); unavailable c. 1921. 2018 analysis of an 1883 sample backed accounts of dried urine from mango-leaf-fed cows; Vermeer rumor disproven ([Wikipedia](https://en.wikipedia.org/wiki/Indian_yellow)).
-- **Scheele's green:** Arsenic-copper green (thin snippets only) in Victorian dresses, wallpaper (Walter Crane's 1889 *The Peacock Garden*), and Napoleon's final rooms; dampness triggered toxic gas; ended in wallpaper by the 1890s.
+- **Mummy brown:** Ground mummies, white pitch, and myrrh; sold by 1712, faded by 1915; recent bodies and French kings' hearts reportedly substituted; Burne-Jones supposedly buried his tube ([Wikipedia](https://en.wikipedia.org/wiki/Mummy_brown), [Journal of ART in SOCIETY](https://www.artinsociety.com/the-life-and-death-of-mummy-brownl)).
+- **Indian yellow (*purree*):** Fluorescent orange-yellow in Mughal miniatures, Turner (1846), Van Gogh's *The Starry Night* (1889); gone c. 1921. 2018 analysis backed dried urine from mango-leaf-fed cows; Vermeer rumor disproven ([Wikipedia](https://en.wikipedia.org/wiki/Indian_yellow)).
+- **Scheele's green:** Arsenic-copper green (thin snippets) in Victorian dresses, wallpaper, and Napoleon's final rooms; dampness triggered toxic gas; ended in wallpaper by the 1890s.
 - **Open questions:** Detecting mummy brown vs. earth browns; Indian yellow's end c. 1921 and chemistry; cochineal red.
 
 ### Earlier Notes — AI & Fusion (Paused)
@@ -36,6 +37,7 @@
 - **Fusion (Dec 2026):** HH70 held plasma 11,339 s; NIF hit 8.6 MJ target yield (~0.7% driver efficiency); CFS SPARC targets 2027 $Q > 1$; ITER lags.
 
 ### Topics I've covered
+- Traditional Chinese map orientation, Balkhi school maps, and Apollo 17's *Blue Marble* flip (2026-12-25)
 - Etymologies of *clue*, *muscle*, and the 30→40 day shift in *quarantine* (2026-12-25)
 - Indian yellow and Scheele's green pigments (2026-12-25)
 - Slime mold (*Physarum polycephalum*) maze-solving, Tokyo rail network, and slime memory (2026-12-24)
