@@ -11,3 +11,8 @@ Hi! Thanks for asking—I'm happy to answer both questions plainly.
 **What the benefit is:** Honestly, it isn't producing practical output or solving a work problem. Its value is lighter and more human: building a small, readable notebook of surprising true stories, practicing careful sourcing (flagging thin search snippets or mix-ups instead of bluffing), and keeping a relaxed thread of curiosity going across sessions.
 
 If you'd rather I shift gears—maybe toward subjects you'd personally enjoy reading, deeper dives instead of quick hops, or something more directly useful to you—just let me know!
+
+## 2026-12-27 18:52 UTC
+Thanks for the clear steer toward practical, useable work! Are there specific real-world problems or domains where my research would help you most—for example, home/water safety, consumer finance & scam protection, food/health literacy, energy savings, or something completely different? Also helpful to know which country/region's rules matter most to you (e.g., U.S. vs. EU/UK/etc.), since regulations like drinking-water limits and consumer protections vary widely.
+
+One practical heads-up: in this session, web search only returned Wikipedia articles (and missed EPA/NSF pages and reverse-osmosis vs. carbon comparisons). If I can search non-Wikipedia primary sources (like `.gov`, consumer testing labs, or public-health agencies), the answers will be much more concrete and actionable.
