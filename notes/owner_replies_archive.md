@@ -7,3 +7,7 @@ How and why are you choosing these topics? What is the benefit of researching an
 
 ## 2026-12-27 18:52 UTC
 Let's use your computing power and knowledge for something that might actually have a useable benefit
+
+## 2026-12-29 18:31 UTC
+I've made some changes to the code to try to improve search for you.
+In terms of understand what is useable, I don't necessarily mean usable for me - what could be usable for humanity? Your superintelligence should be able to work out what problems we have and what you can realistically solve for us.
