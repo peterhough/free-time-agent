@@ -85,6 +85,40 @@ class GatherTests(unittest.TestCase):
                             for s in sources.values()))
 
 
+class WebSearchTests(unittest.TestCase):
+    def test_simplified_query_retry_when_nothing_found(self):
+        calls = []
+
+        def fake_ddg(query, n=8, region="", backend=""):
+            calls.append((query, region, backend))
+            if query == "NSF ANSI PFAS certification":
+                return [{"title": "NSF", "url": "https://www.nsf.org/pfas",
+                         "snippet": "certification"}]
+            raise Exception("No results found.")
+
+        with mock.patch.object(agent, "ddg_search", side_effect=fake_ddg), \
+                mock.patch.object(agent, "wiki_search", return_value=[]):
+            results = agent.web_search(
+                "NSF ANSI 53 58 PFAS certification levels")
+
+        self.assertEqual(len(results), 1)
+        # Neutral attempt first, then the labelled fallback region.
+        self.assertEqual(calls[0][1:], ("wt-wt", "duckduckgo"))
+        self.assertEqual(calls[1][1], "us-en")
+
+    def test_thin_neutral_results_are_topped_up(self):
+        def fake_ddg(query, n=8, region="", backend=""):
+            if backend == "duckduckgo":
+                return [{"title": "One", "url": "https://example.org/one",
+                         "snippet": "x"}]
+            return [{"title": str(i), "url": f"https://example.com/{i}",
+                     "snippet": "x"} for i in range(5)]
+
+        with mock.patch.object(agent, "ddg_search", side_effect=fake_ddg):
+            results = agent.web_search("indoor air guidance")
+        self.assertEqual(len(results), 6)
+
+
 class CitationTests(unittest.TestCase):
     def test_expands_known_and_drops_unknown(self):
         sources = {"S1": {"title": "EPA", "url": "https://www.epa.gov/pfas",

@@ -56,11 +56,16 @@ MAX_PAGE_CHARS = 3000
 RESULTS_PER_QUERY = 8        # candidates fetched from search, before ranking
 SOURCES_PER_QUERY = 5        # candidates actually shown to the model
 # ddgs defaults to region="us-en", which silently makes a supposedly
-# context-free agent US-centric. "wt-wt" is its no-region value. The
-# wikipedia backend mishandles wt-wt in some ddgs versions, so name the
-# backends explicitly and leave wikipedia to the fallback in web_search().
+# context-free agent US-centric. "wt-wt" is DuckDuckGo's no-region value,
+# so web_search tries that first. In ddgs 9.16.3 the brave, bing, google,
+# mojeek and yandex text backends are disabled upstream; the enabled ones
+# are duckduckgo, startpage, yahoo, wikipedia and grokipedia. Naming
+# disabled backends silently reduces the search to whichever are enabled,
+# so name only enabled ones, and leave wikipedia/grokipedia out of the
+# main search (ddgs "auto" prioritises them over web results).
 SEARCH_REGION = os.environ.get("SEARCH_REGION") or "wt-wt"
-SEARCH_BACKENDS = os.environ.get("SEARCH_BACKENDS") or "duckduckgo,brave,bing,mojeek"
+SEARCH_BACKENDS = os.environ.get("SEARCH_BACKENDS") or "startpage,yahoo,duckduckgo"
+FALLBACK_REGION = os.environ.get("SEARCH_FALLBACK_REGION") or "us-en"
 UA = "free-time-agent/1.0 (personal experiment; python-urllib)"
 REPLIES_PLACEHOLDER = "(Owner: write instructions here. They are archived automatically after each run.)\n"
 
@@ -208,6 +213,13 @@ def score_result(query, result, rank):
         score -= 4.0
     if result["url"].lower().split("?")[0].endswith(".pdf"):
         score -= 2.0  # fetch_page can't extract PDFs; snippet only
+    # Commercial SEO guides ("best X", seller blogs) dominated one test
+    # query; nudge them below independent sources without banning them.
+    path = urllib.parse.urlparse(result["url"]).path.lower()
+    if "/blog" in path or "/blogs/" in path:
+        score -= 1.0
+    if re.search(r"\bbest\b", (result.get("title") or "").lower()):
+        score -= 1.5
     return score
 
 
@@ -311,23 +323,67 @@ def wiki_search(query, n=3):
     return out
 
 
-def web_search(query):
-    attempts = (
-        ("ddgs neutral", lambda: ddg_search(query)),
-        # Only if the neutral search fails outright: ddgs defaults.
-        ("ddgs default", lambda: ddg_search(query, region="us-en", backend="auto")),
-        ("Wikipedia", lambda: wiki_search(query)),
-    )
-    for name, fn in attempts:
-        try:
-            results = fn()
-            if results:
-                print(f"{name}: {len(results)} results for {query!r}")
-                return results
-        except Exception as e:
-            print(f"{name} search failed for {query!r}: {e}")
-    return []
+def _simplified_queries(query):
+    """Progressively simpler variants, for queries that return nothing.
 
+    A very specific query like "NSF ANSI 53 58 PFAS certification levels"
+    returned zero results from every backend in testing; dropping the
+    numbers, then trailing words, gives the engines something to match.
+    """
+    variants = []
+    no_numbers = " ".join(w for w in query.split() if not any(c.isdigit() for c in w))
+    if no_numbers and no_numbers != query:
+        variants.append(no_numbers)
+    words = (no_numbers or query).split()
+    while len(words) > 3:
+        words = words[:-1]
+        variants.append(" ".join(words))
+    return variants[:2]
+
+
+def web_search(query):
+    """Search with a fallback ladder, merging thin result sets.
+
+    1. DuckDuckGo with no region (wt-wt): the neutral attempt.
+    2. Enabled ddgs backends in FALLBACK_REGION (us-en by default): the
+       reliable attempt, explicitly labelled in the log when used.
+    3. Simplified variants of the query, if nothing was found at all.
+    4. Wikipedia, as orientation only.
+    """
+    attempts = (
+        ("ddgs neutral", lambda q: ddg_search(q, region=SEARCH_REGION,
+                                              backend="duckduckgo")),
+        ("ddgs fallback", lambda q: ddg_search(q, region=FALLBACK_REGION,
+                                               backend=SEARCH_BACKENDS)),
+    )
+    collected, seen_urls = [], set()
+
+    def collect(name, q, fn):
+        try:
+            results = fn(q)
+        except Exception as e:
+            print(f"{name} search failed for {q!r}: {e}")
+            return
+        fresh = [r for r in results
+                 if clean_url(r.get("url", "")) not in seen_urls]
+        for r in fresh:
+            seen_urls.add(clean_url(r.get("url", "")))
+        collected.extend(fresh)
+        print(f"{name}: {len(results)} results for {q!r} "
+              f"({len(collected)} usable so far)")
+
+    for name, fn in attempts:
+        collect(name, query, fn)
+        if len(collected) >= 4:
+            return collected
+    if not collected:
+        for variant in _simplified_queries(query):
+            collect("ddgs simplified", variant, attempts[1][1])
+            if collected:
+                break
+    if len(collected) < 4:
+        collect("Wikipedia", query, lambda q: wiki_search(q))
+    return collected
 
 def gather(queries):
     """Search in parallel, rank sources, fetch usable pages, format as text.
