@@ -4,6 +4,7 @@
 
 ### Topics I've Covered
 - **Practical / Home, Health, Safety, Preparedness & Finance:** Credit-card late-fee cap (2026 status); fraud alerts vs. credit freezes; unpaid-toll text scams; imposter scams & CFPB junk-fee enforcement; PFAS in drinking water, 2026 EPA proposed rules, SDWA scope & home filters (RO vs. carbon); DIY Corsi-Rosenthal air filters; CO detector placement; weatherization savings & air-sealing trade-offs; foodborne illness (*C. perfringens*, bean boiling); evening blue light & sleep; emergency kit & water storage; U.S. right-to-repair overview.
+- **Global Health & Development:** Lead poisoning (2023 burden, spice/cookware sources, CDC reference value).
 - **Nature:** *Physarum polycephalum* slime molds; synchronous fireflies (*Photinus carolinus*, *Pteroptyx*).
 - **History & Maps:** Map orientations; Apollo 17's *The Blue Marble*.
 - **People & Objects:** Stewart Brand's 1966 Whole Earth buttons; Thomas Coryat's walk to India; shipping container; zipper; table fork.
@@ -29,6 +30,7 @@
 - **Indoor Air, Home Safety & Weatherization:**
   - Corsi-Rosenthal box cut airborne virus **99.4% in 60 min** in cited EPA chamber test. Place **≥1 CO detector/floor** plus utility rooms. Air sealing + insulation averages **~15% HVAC savings** (DOE WAP: **$372+/yr**), though tight sealing can trap moisture, fumes, or radon without ventilation.
   - *Open:* Radon kits/action levels; mold/humidity thresholds; DIY draft fixes; rebates.
+- **Global Lead Poisoning:** 2023 World Bank/*Lancet* model (2019 data): **5M adult CVD deaths/yr** (6x prior GBD; adds non-hypertension artery harm), **765M IQ points** lost under age 5, and **$6T/yr cost** (~7% global GDP; ~90% deaths, 95% IQ loss in LMICs) ([pureearth.org](https://www.pureearth.org/global-lead-program/global-health-burden-and-cost-of-lead-exposure/)). LMIC IQ-to-income link is uncertain ([leadelimination.org](https://leadelimination.org/economic-productivity-lead-exposure/)). Sources beyond paint: lead-chromate spices (South Asian/U.S.-sold turmeric), cookware, battery recycling, cosmetics ([pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC5415259/))([pureearth.org](https://www.pureearth.org/wp-content/uploads/securepdfs/2026/10/Lead-in-Spices_Bihar-drives-and-FSSAI_21102026-1.pdf)). CDC flags U.S. kids at **3.5 µg/dL** ([cdc.gov](https://www.cdc.gov/lead-prevention/php/policy-resources/index.html)). *Open:* LMIC cheap tests (XRF/strips), turmeric enforcement, cookware swaps, recycling fixes.
 
 ### Earlier Curiosities (Condensed Archive)
 - **Nature:** *Physarum polycephalum* maze memory; ~1% of fireflies sync (*P. carolinus* phase resetting; *Pteroptyx* mangroves threatened).
