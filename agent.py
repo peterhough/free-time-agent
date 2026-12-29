@@ -12,7 +12,7 @@ Notes files (in notes/):
   owner_replies_archive.md  handled messages (script appends; not shown to the agent)
   queue.md                  task queue (agent rewrites each run)
   journal.md                session log (agent appends)
-  knowledge.md              curated long-term memory (agent rewrites, with safeguards)
+  knowledge.md              curated long-term memory (agent edits via validated ops)
   requests.md               things the agent wants from you (agent appends)
 """
 import html
@@ -45,12 +45,15 @@ RETRY_CODES = (429, 500, 503, 504)
 
 NOTES = Path("notes")
 MAX_JOURNAL_CONTEXT = 50000  # chars of recent journal fed back in
-MAX_KNOWLEDGE_CHARS = 8000   # size cap on the long-term knowledge file
+MAX_KNOWLEDGE_CHARS = 10000  # size cap on the long-term knowledge file
+MAX_KNOWLEDGE_OPS = 6        # memory edits allowed per session
+MAX_KNOWLEDGE_ADDED = 1800   # chars of new memory per session
+MAX_KNOWLEDGE_REMOVED = 1200 # chars removed/replaced per session
 MAX_QUEUE_CHARS = 4000
 MAX_ENTRY_CHARS = 5000
 MAX_QUERIES = 3
 MAX_PAGES = 3                # full pages kept per session (one per query)
-MAX_PAGE_ATTEMPTS = 6        # fetches tried while looking for usable pages
+MAX_PAGE_ATTEMPTS = 9        # fetches tried while looking for usable pages
 MIN_PAGE_CHARS = 800         # below this, try the next-ranked result
 MAX_PAGE_CHARS = 3000
 RESULTS_PER_QUERY = 8        # candidates fetched from search, before ranking
@@ -97,7 +100,10 @@ def archive_replies(original, message, now):
 
 # ---------------------------------------------------------------- web search
 def http_get(url, timeout=10, limit=300_000):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5",
+    })
     with urllib.request.urlopen(req, timeout=timeout) as r:
         ctype = r.headers.get("Content-Type", "")
         data = r.read(limit)
@@ -522,7 +528,7 @@ def parse_queries(text):
 
 
 def parse_sections(text):
-    pattern = re.compile(r"^=== (JOURNAL|QUEUE|KNOWLEDGE|REQUESTS) ===\s*$", re.M)
+    pattern = re.compile(r"^=== (JOURNAL|QUEUE|KNOWLEDGE_OPS|KNOWLEDGE|REQUESTS) ===\s*$", re.M)
     matches = list(pattern.finditer(text))
     parts = {}
     for i, m in enumerate(matches):
@@ -531,21 +537,117 @@ def parse_sections(text):
     return parts
 
 
-def update_knowledge(new, used_model, now):
-    """Rewrite knowledge.md, with safeguards against losing what's there."""
-    if not new or new.lower().startswith("unchanged"):
-        return
+def parse_knowledge_ops(text):
+    """Parse the model's KNOWLEDGE_OPS JSON list, or return None if invalid."""
+    text = (text or "").strip()
+    if not text or text.lower().startswith(("unchanged", "none")):
+        return []
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.M).strip()
+    try:
+        ops = json.loads(text)
+    except (ValueError, TypeError):
+        return None
+    return ops if isinstance(ops, list) else None
+
+
+def _append_to_section(old, section, text):
+    """Insert text at the end of a markdown section, creating it if needed."""
+    lines = old.splitlines()
+    for i, line in enumerate(lines):
+        if line.strip() == section.strip():
+            level = len(line) - len(line.lstrip("#"))
+            end = len(lines)
+            for j in range(i + 1, len(lines)):
+                m = re.match(r"^(#{1,6})\s", lines[j])
+                if m and len(m.group(1)) <= level:
+                    end = j
+                    break
+            while end > i + 1 and not lines[end - 1].strip():
+                end -= 1
+            lines[end:end] = [text]
+            return "\n".join(lines)
+    return old.rstrip() + f"\n\n{section.strip()}\n{text}"
+
+
+def apply_knowledge_ops(old, ops):
+    """Apply validated memory edits. Returns (new_text, applied, errors).
+
+    Untouched text is preserved byte-for-byte: unlike a full rewrite, an
+    edit cannot silently strip citations or detail from older sections.
+    Any invalid op rejects the whole batch, leaving memory unchanged.
+    """
+    if not isinstance(ops, list) or len(ops) > MAX_KNOWLEDGE_OPS:
+        return old, 0, [f"expected a list of at most {MAX_KNOWLEDGE_OPS} ops"]
+    new, added, removed, errors = old, 0, 0, []
+    for op in ops:
+        if not isinstance(op, dict):
+            errors.append("op is not an object")
+            continue
+        kind = str(op.get("op", "")).lower()
+        text = str(op.get("text", "")).strip()
+        if kind == "none":
+            continue
+        if kind == "append":
+            section = str(op.get("section", "")).strip()
+            if not section.startswith("#") or not text:
+                errors.append("append needs a heading section and text")
+                continue
+            added += len(text)
+            new = _append_to_section(new, section, text)
+        elif kind in ("replace", "remove"):
+            find = str(op.get("find", ""))
+            if not find or len(find) > 800:
+                errors.append(f"{kind} needs an exact find of at most 800 chars")
+                continue
+            if new.count(find) != 1:
+                errors.append(f"{kind} anchor occurs {new.count(find)} times, not once")
+                continue
+            removed += len(find)
+            added += len(text) if kind == "replace" else 0
+            new = new.replace(find, text if kind == "replace" else "", 1)
+        else:
+            errors.append(f"unknown op {kind!r}")
+    if added > MAX_KNOWLEDGE_ADDED:
+        errors.append(f"adds {added} chars, over the {MAX_KNOWLEDGE_ADDED} budget")
+    if removed > MAX_KNOWLEDGE_REMOVED:
+        errors.append(f"removes {removed} chars, over the {MAX_KNOWLEDGE_REMOVED} budget")
+    new = re.sub(r"\n{3,}", "\n\n", new).strip()
+    if len(new) > MAX_KNOWLEDGE_CHARS:
+        errors.append(f"result is {len(new)} chars, over the {MAX_KNOWLEDGE_CHARS} cap; "
+                      "condense older material with replace/remove ops")
+    if errors:
+        return old, 0, errors
+    return new, len([o for o in ops if str(o.get("op", "")).lower() != "none"]), []
+
+
+def update_knowledge(ops_text, used_model, now, sources=None):
+    """Apply the model's memory edits, or leave knowledge.md untouched."""
     if "lite" in used_model.lower():
         print("Fallback model used; leaving knowledge.md untouched")
         return
+    ops = parse_knowledge_ops(ops_text)
+    if ops is None:
+        print("Knowledge ops were not valid JSON; leaving knowledge.md untouched")
+        append("journal.md", "\n(Knowledge update was rejected: edits were not valid JSON.)\n")
+        return
+    if not ops:
+        print("Knowledge ops: none")
+        return
+    # Citation IDs in new text expand to clean links; find anchors must
+    # match the stored text exactly, so they are not expanded.
+    for op in ops:
+        if isinstance(op, dict) and op.get("text"):
+            op["text"] = expand_citations(str(op["text"]), sources or {})
     old = read("knowledge.md").strip()
-    new = new[:MAX_KNOWLEDGE_CHARS]
-    if len(old) > 1500 and len(new) < 0.5 * len(old):
-        print("Proposed knowledge rewrite is less than half the old size; rejected")
-        append("journal.md", "\n(Knowledge rewrite was rejected: it would have shrunk the file by more than half.)\n")
+    new, applied, errors = apply_knowledge_ops(old, ops)
+    if errors:
+        print("Knowledge ops rejected:", "; ".join(errors))
+        append("journal.md", "\n(Knowledge update was rejected: "
+               + "; ".join(errors) + ".)\n")
         return
     (NOTES / "knowledge.md").write_text(new + "\n", encoding="utf-8")
-
+    print(f"Knowledge ops: applied {applied} edit(s); "
+          f"{len(old)} -> {len(new)} chars")
 
 # ---------------------------------------------------------------- main
 def main():
@@ -602,6 +704,30 @@ If you need no searching this session, reply with NONE.
         results_text, sources = "(no searches were run this session)", {}
 
     # Step 3: write up the session.
+    condense_note = (
+        "Your knowledge file is near its size cap, so at least one op must "
+        "condense older material and the net change must shrink it.\n"
+        if len(knowledge) > 9000 else ""
+    )
+    knowledge_instructions = (
+        "Edit your long-term memory with a JSON list of at most "
+        f"{MAX_KNOWLEDGE_OPS} small operations, and nothing else in this section. "
+        "Do NOT rewrite the whole file: untouched sections stay exactly as they are.\n"
+        'Append new findings: {"op": "append", "section": "### Practical & Useful Research", '
+        '"text": "- **Topic:** finding [S1]; open question."} using an existing heading '
+        "copied exactly, or a new ### heading.\n"
+        'Correct or condense: {"op": "replace", "find": "exact text copied from your '
+        'knowledge above", "text": "replacement [S2]"} and '
+        '{"op": "remove", "find": "exact text copied from your knowledge above"}. '
+        "A find must occur exactly once, so copy a distinctive line or sentence, "
+        "including any links. New text may cite [S1], [S2] and so on.\n"
+        "Update the Topics I've covered list, record what you learned that you would "
+        "want to remember, correct anything superseded, and remove open questions "
+        "you have now answered. Prefer ideas to specification details. "
+        f"Add at most about {MAX_KNOWLEDGE_ADDED} characters in total. "
+        + condense_note
+        + 'Write [] if there is nothing worth remembering.'
+    )
     final_prompt = (
         context
         + f"""
@@ -620,8 +746,8 @@ A short, personal entry (under 250 words) written for a curious friend who isn't
 === QUEUE ===
 Your full updated task queue as a markdown list (replace the old one). Include new ideas you want to explore.
 
-=== KNOWLEDGE ===
-Your long-term memory (max about 800 words), replacing the old version. Keep short notes on what has interested you, what you learned that you'd want to remember, and open questions, grouped by theme. Include a short "Topics I've covered" list so you can avoid repeating yourself. Prefer ideas to specification details. Condense rather than delete; write "unchanged" if there is nothing to add.
+=== KNOWLEDGE_OPS ===
+{knowledge_instructions}
 
 === REQUESTS ===
 Anything you would like to ask your owner for or tell them. Write "none" if nothing.
@@ -629,8 +755,9 @@ Anything you would like to ask your owner for or tell them. Write "none" if noth
     )
     text, used_model = generate(client, final_prompt, system=charter)
 
-    parts = {k: expand_citations(v, sources)
-             for k, v in parse_sections(text).items()}
+    raw_parts = parse_sections(text)
+    parts = {k: (v if k == "KNOWLEDGE_OPS" else expand_citations(v, sources))
+             for k, v in raw_parts.items()}
     entry = parts.get("JOURNAL") or expand_citations(text, sources)
     entry = re.sub(r"^(#+ .*UTC.*\n)+", "", entry.lstrip())
     append("journal.md", f"\n## {now} ({used_model})\n{entry[:MAX_ENTRY_CHARS]}\n")
@@ -639,7 +766,12 @@ Anything you would like to ask your owner for or tell them. Write "none" if noth
     if new_queue:
         (NOTES / "queue.md").write_text(new_queue[:MAX_QUEUE_CHARS] + "\n", encoding="utf-8")
 
-    update_knowledge(parts.get("KNOWLEDGE", ""), used_model, now)
+    if "KNOWLEDGE_OPS" in parts:
+        update_knowledge(parts["KNOWLEDGE_OPS"], used_model, now, sources)
+    elif "KNOWLEDGE" in parts:
+        print("Model sent a full KNOWLEDGE rewrite; ignoring it in favour of ops")
+        append("journal.md", "\n(Knowledge update was rejected: full rewrite "
+               "sent instead of KNOWLEDGE_OPS edits.)\n")
 
     req = parts.get("REQUESTS", "")
     if req and not req.lower().startswith("none"):

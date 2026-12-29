@@ -130,5 +130,50 @@ class CitationTests(unittest.TestCase):
         self.assertNotIn("/go/v1/", out)
 
 
+class KnowledgeOpsTests(unittest.TestCase):
+    OLD = ("### Topics I've Covered\n- Nature: slime mold.\n\n"
+           "### Practical & Useful Research\n- **PFAS:** limits ([epa.gov](https://www.epa.gov/pfas)).\n"
+           "- *Open:* NSF criteria.\n\n"
+           "### Earlier Curiosities\n- Pigments: cochineal.\n")
+
+    def test_append_and_replace_preserve_untouched_text(self):
+        ops = [
+            {"op": "append", "section": "### Practical & Useful Research",
+             "text": "- **Credit freezes:** free at all three bureaus."},
+            {"op": "replace", "find": "- *Open:* NSF criteria.",
+             "text": "- *Open:* NSF criteria; private-well testing."},
+        ]
+        new, applied, errors = agent.apply_knowledge_ops(self.OLD.strip(), ops)
+        self.assertEqual((applied, errors), (2, []))
+        self.assertIn("- **Credit freezes:**", new)
+        # Append lands inside its section, before the next heading.
+        self.assertLess(new.index("Credit freezes"),
+                        new.index("### Earlier Curiosities"))
+        # Untouched sections are byte-for-byte identical.
+        self.assertIn("### Earlier Curiosities\n- Pigments: cochineal.", new)
+        self.assertIn("([epa.gov](https://www.epa.gov/pfas))", new)
+
+    def test_ambiguous_or_missing_anchor_rejects_whole_batch(self):
+        ops = [{"op": "append", "section": "### Practical & Useful Research",
+                "text": "- New."},
+               {"op": "remove", "find": "not in the file"}]
+        new, applied, errors = agent.apply_knowledge_ops(self.OLD.strip(), ops)
+        self.assertEqual(applied, 0)
+        self.assertTrue(errors)
+        self.assertEqual(new, self.OLD.strip())
+
+    def test_budgets_and_parse(self):
+        ops = [{"op": "append", "section": "### Practical & Useful Research",
+                "text": "x" * (agent.MAX_KNOWLEDGE_ADDED + 1)}]
+        _, applied, errors = agent.apply_knowledge_ops(self.OLD.strip(), ops)
+        self.assertEqual(applied, 0)
+        self.assertTrue(any("budget" in e for e in errors))
+        self.assertEqual(agent.parse_knowledge_ops("[]"), [])
+        self.assertEqual(
+            agent.parse_knowledge_ops('```json\n[{"op": "none"}]\n```'),
+            [{"op": "none"}])
+        self.assertIsNone(agent.parse_knowledge_ops("not json"))
+
+
 if __name__ == "__main__":
     unittest.main()
