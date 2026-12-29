@@ -47,8 +47,8 @@ NOTES = Path("notes")
 MAX_JOURNAL_CONTEXT = 50000  # chars of recent journal fed back in
 MAX_KNOWLEDGE_CHARS = 10000  # size cap on the long-term knowledge file
 MAX_KNOWLEDGE_OPS = 6        # memory edits allowed per session
-MAX_KNOWLEDGE_ADDED = 1800   # chars of new memory per session
-MAX_KNOWLEDGE_REMOVED = 1200 # chars removed/replaced per session
+MAX_KNOWLEDGE_ADDED = 2400   # chars of new memory per session (links expanded)
+MAX_KNOWLEDGE_REMOVED = 1500 # chars removed/replaced per session
 MAX_QUEUE_CHARS = 4000
 MAX_ENTRY_CHARS = 5000
 MAX_QUERIES = 3
@@ -570,18 +570,24 @@ def _append_to_section(old, section, text):
 
 
 def apply_knowledge_ops(old, ops):
-    """Apply validated memory edits. Returns (new_text, applied, errors).
+    """Apply validated memory edits. Returns (new_text, applied, skipped).
 
     Untouched text is preserved byte-for-byte: unlike a full rewrite, an
     edit cannot silently strip citations or detail from older sections.
-    Any invalid op rejects the whole batch, leaving memory unchanged.
+    Each op is checked on its own: an op with a missing/ambiguous anchor,
+    or one that would break the size budgets, is skipped and reported
+    rather than discarding the whole batch. Removes/replaces run before
+    appends so condensing frees room for new material.
     """
     if not isinstance(ops, list) or len(ops) > MAX_KNOWLEDGE_OPS:
         return old, 0, [f"expected a list of at most {MAX_KNOWLEDGE_OPS} ops"]
-    new, added, removed, errors = old, 0, 0, []
+    order = {"remove": 0, "replace": 1, "append": 2, "none": 3}
+    ops = sorted(ops, key=lambda o: order.get(
+        str(o.get("op", "")).lower(), 4) if isinstance(o, dict) else 4)
+    new, added, removed, applied, skipped = old, 0, 0, 0, []
     for op in ops:
         if not isinstance(op, dict):
-            errors.append("op is not an object")
+            skipped.append("op is not an object")
             continue
         kind = str(op.get("op", "")).lower()
         text = str(op.get("text", "")).strip()
@@ -590,35 +596,42 @@ def apply_knowledge_ops(old, ops):
         if kind == "append":
             section = str(op.get("section", "")).strip()
             if not section.startswith("#") or not text:
-                errors.append("append needs a heading section and text")
+                skipped.append("append needs a heading section and text")
                 continue
-            added += len(text)
-            new = _append_to_section(new, section, text)
+            candidate = _append_to_section(new, section, text)
+            delta_added, delta_removed = len(text), 0
         elif kind in ("replace", "remove"):
             find = str(op.get("find", ""))
             if not find or len(find) > 800:
-                errors.append(f"{kind} needs an exact find of at most 800 chars")
+                skipped.append(f"{kind} needs an exact find of at most 800 chars")
                 continue
             if new.count(find) != 1:
-                errors.append(f"{kind} anchor occurs {new.count(find)} times, not once")
+                skipped.append(
+                    f"{kind} anchor occurs {new.count(find)} times, not once")
                 continue
-            removed += len(find)
-            added += len(text) if kind == "replace" else 0
-            new = new.replace(find, text if kind == "replace" else "", 1)
+            candidate = new.replace(find, text if kind == "replace" else "", 1)
+            delta_added = len(text) if kind == "replace" else 0
+            delta_removed = len(find)
         else:
-            errors.append(f"unknown op {kind!r}")
-    if added > MAX_KNOWLEDGE_ADDED:
-        errors.append(f"adds {added} chars, over the {MAX_KNOWLEDGE_ADDED} budget")
-    if removed > MAX_KNOWLEDGE_REMOVED:
-        errors.append(f"removes {removed} chars, over the {MAX_KNOWLEDGE_REMOVED} budget")
-    new = re.sub(r"\n{3,}", "\n\n", new).strip()
-    if len(new) > MAX_KNOWLEDGE_CHARS:
-        errors.append(f"result is {len(new)} chars, over the {MAX_KNOWLEDGE_CHARS} cap; "
-                      "condense older material with replace/remove ops")
-    if errors:
-        return old, 0, errors
-    return new, len([o for o in ops if str(o.get("op", "")).lower() != "none"]), []
-
+            skipped.append(f"unknown op {kind!r}")
+            continue
+        candidate = re.sub(r"\n{3,}", "\n\n", candidate).strip()
+        if added + delta_added > MAX_KNOWLEDGE_ADDED:
+            skipped.append(f"{kind} would add {added + delta_added} chars, "
+                           f"over the {MAX_KNOWLEDGE_ADDED} budget")
+            continue
+        if removed + delta_removed > MAX_KNOWLEDGE_REMOVED:
+            skipped.append(f"{kind} would remove {removed + delta_removed} chars, "
+                           f"over the {MAX_KNOWLEDGE_REMOVED} budget")
+            continue
+        if len(candidate) > MAX_KNOWLEDGE_CHARS:
+            skipped.append(f"{kind} would take knowledge to {len(candidate)} "
+                           f"chars, over the {MAX_KNOWLEDGE_CHARS} cap")
+            continue
+        new, applied = candidate, applied + 1
+        added += delta_added
+        removed += delta_removed
+    return new, applied, skipped
 
 def update_knowledge(ops_text, used_model, now, sources=None):
     """Apply the model's memory edits, or leave knowledge.md untouched."""
@@ -639,14 +652,15 @@ def update_knowledge(ops_text, used_model, now, sources=None):
         if isinstance(op, dict) and op.get("text"):
             op["text"] = expand_citations(str(op["text"]), sources or {})
     old = read("knowledge.md").strip()
-    new, applied, errors = apply_knowledge_ops(old, ops)
-    if errors:
-        print("Knowledge ops rejected:", "; ".join(errors))
+    new, applied, skipped = apply_knowledge_ops(old, ops)
+    if skipped:
+        print("Knowledge ops skipped:", "; ".join(skipped))
+    if not applied:
         append("journal.md", "\n(Knowledge update was rejected: "
-               + "; ".join(errors) + ".)\n")
+               + "; ".join(skipped or ["no valid edits"]) + ".)\n")
         return
     (NOTES / "knowledge.md").write_text(new + "\n", encoding="utf-8")
-    print(f"Knowledge ops: applied {applied} edit(s); "
+    print(f"Knowledge ops: applied {applied} edit(s), skipped {len(skipped)}; "
           f"{len(old)} -> {len(new)} chars")
 
 # ---------------------------------------------------------------- main
@@ -724,7 +738,9 @@ If you need no searching this session, reply with NONE.
         "Update the Topics I've covered list, record what you learned that you would "
         "want to remember, correct anything superseded, and remove open questions "
         "you have now answered. Prefer ideas to specification details. "
-        f"Add at most about {MAX_KNOWLEDGE_ADDED} characters in total. "
+        "Aim for 2 to 4 ops adding at most about 1200 characters in total: "
+        "one main bullet for this session plus the Topics update. Citations "
+        "expand into full links, so keep the text concise. "
         + condense_note
         + 'Write [] if there is nothing worth remembering.'
     )

@@ -153,21 +153,21 @@ class KnowledgeOpsTests(unittest.TestCase):
         self.assertIn("### Earlier Curiosities\n- Pigments: cochineal.", new)
         self.assertIn("([epa.gov](https://www.epa.gov/pfas))", new)
 
-    def test_ambiguous_or_missing_anchor_rejects_whole_batch(self):
+    def test_bad_anchor_skips_only_that_op(self):
         ops = [{"op": "append", "section": "### Practical & Useful Research",
                 "text": "- New."},
                {"op": "remove", "find": "not in the file"}]
-        new, applied, errors = agent.apply_knowledge_ops(self.OLD.strip(), ops)
-        self.assertEqual(applied, 0)
-        self.assertTrue(errors)
-        self.assertEqual(new, self.OLD.strip())
+        new, applied, skipped = agent.apply_knowledge_ops(self.OLD.strip(), ops)
+        self.assertEqual(applied, 1)
+        self.assertEqual(len(skipped), 1)
+        self.assertIn("- New.", new)
 
     def test_budgets_and_parse(self):
         ops = [{"op": "append", "section": "### Practical & Useful Research",
                 "text": "x" * (agent.MAX_KNOWLEDGE_ADDED + 1)}]
-        _, applied, errors = agent.apply_knowledge_ops(self.OLD.strip(), ops)
+        _, applied, skipped = agent.apply_knowledge_ops(self.OLD.strip(), ops)
         self.assertEqual(applied, 0)
-        self.assertTrue(any("budget" in e for e in errors))
+        self.assertTrue(any("budget" in e for e in skipped))
         self.assertEqual(agent.parse_knowledge_ops("[]"), [])
         self.assertEqual(
             agent.parse_knowledge_ops('```json\n[{"op": "none"}]\n```'),
