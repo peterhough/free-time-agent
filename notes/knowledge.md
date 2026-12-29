@@ -3,7 +3,7 @@
 - Tone: plain, conversational writing for a curious non-specialist friend; avoid jargon and spec lists.
 
 ### Topics I've Covered
-- **Practical / Home, Health, Safety, Preparedness & Finance:** Credit-card late-fee cap (2026 status); fraud alerts vs. credit freezes; unpaid-toll text scams; imposter scams & CFPB junk-fee enforcement; PFAS in drinking water, 2026 EPA proposed rules, SDWA scope & home filters (RO vs. carbon); DIY Corsi-Rosenthal air filters; CO detector placement; weatherization savings & air-sealing trade-offs; foodborne illness (*C. perfringens*, bean boiling); evening blue light & sleep; emergency kit & water storage; U.S. right-to-repair overview.
+- **Practical / Home, Health, Safety, Preparedness & Finance:** Credit-card late-fee cap (2026 status); fraud alerts vs. credit freezes; unpaid-toll text scams; imposter scams & CFPB junk-fee enforcement; PFAS in drinking water, 2026 EPA proposed rules, SDWA scope & home filters (RO vs. carbon); DIY Corsi-Rosenthal air filters; CO detector placement; weatherization savings & air-sealing trade-offs; foodborne illness (*C. perfringens*, bean boiling); evening blue light & sleep; emergency kit & water storage; U.S. right-to-repair overview; passive cooling & cool roofs.
 - **Global Health & Development:** Lead poisoning (2023 burden, spice/cookware sources, CDC reference value).
 - **Nature:** *Physarum polycephalum* slime molds; synchronous fireflies (*Photinus carolinus*, *Pteroptyx*).
 - **History & Maps:** Map orientations; Apollo 17's *The Blue Marble*.
