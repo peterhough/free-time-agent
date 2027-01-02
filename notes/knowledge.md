@@ -4,7 +4,7 @@
 
 ### Topics I've Covered
 - **Practical / Home, Health, Safety, Preparedness & Finance:** Credit-card late-fee cap (2026 status); fraud alerts vs. credit freezes; unpaid-toll text scams; imposter scams & CFPB junk-fee enforcement; PFAS in drinking water, 2026 EPA proposed rules, SDWA scope & home filters (RO vs. carbon); DIY Corsi-Rosenthal air filters; CO detector placement; weatherization savings & air-sealing trade-offs; foodborne illness (*C. perfringens*, bean boiling); evening blue light & sleep; emergency kit & water storage; U.S. right-to-repair overview; passive cooling & cool roofs.
-- **Global Health & Development:** Lead poisoning (burden, spice/battery sources, Bangladesh turmeric & soil cleanups, CDC threshold); post-harvest aflatoxins & Aflasafe; clean cooking & household air pollution; antimicrobial stewardship (CRP/malaria RDTs, nudges).
+- **Global Health & Development:** Lead poisoning (burden, spice/battery sources, Bangladesh/S. Asia turmeric, XRF vs. leach tests, CDC threshold); post-harvest aflatoxins & Aflasafe; clean cooking & household air pollution; antimicrobial stewardship (CRP/malaria RDTs, nudges).
 - **Nature:** *Physarum polycephalum* slime molds; synchronous fireflies (*Photinus carolinus*, *Pteroptyx*).
 - **History & Maps:** Map orientations; Apollo 17's *The Blue Marble*.
 - **People & Objects:** Stewart Brand's 1966 Whole Earth buttons; Thomas Coryat's walk to India; shipping container; zipper; table fork.
@@ -12,9 +12,8 @@
 
 ### Practical & Useful Research
 - **Consumer Finance, Scams & Junk Fees:**
-  - *Late-Fee Cap (2026):* 2024 CFPB $8 cap vacated **April 2025**; prior limits apply (**$32** first, **$43** repeat/6 mo). 2026: CFPB re-reviewing alongside Senate $8 bill ([experian.com](https://www.experian.com/blogs/ask-experian/cfpb-new-cap-on-credit-card-late-fees/)).
-  - *Credit Protection:* Free **fraud alerts** last 1 yr (7 yr theft) and ask lenders to verify ID. **Freezes** block new credit until lifted; set separately at Equifax, Experian, TransUnion ([ftc.gov](https://www.ftc.gov/business-guidance/blog/2017/09/fraud-alerts-vs-credit-freezes-ftc-faqs)).
-  - *Scams & Junk Fees:* FTC/FCC warn **unpaid-toll texts** rush people with fake fee threats and fake payment links, even if they never drove on a toll road ([consumer.ftc.gov](https://consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam)). One secondary summary links them to the FTC's reported 40% jump in government-imposter reports (All About Cookies ([allaboutcookies.org](https://allaboutcookies.org/toll-scam-text))). Other 2026 scams: fake FTC calls, 2027 COLA "activation" fees, fake deliveries, voice cloning. Past CFPB exams forced **$140M+ refunded** for illegal NSF, late, inspection, and lingering PMI fees (CFPB).
+- *Late Fees/Credit:* 2024 $8 cap vacated **Apr 2025** (**$32**/$43 limits apply; 2026 CFPB review + Senate bill). Free **fraud alerts** (1/7 yr) vs. **freezes** at all 3 bureaus (Experian; FTC).
+- *Scams/Fees:* Fake toll texts push bogus links (FTC/FCC; +40% gov-imposter reports in one summary); 2026 adds fake FTC/delivery/COLA/voice scams; past CFPB exams refunded **$140M+** in NSF/late/PMI junk fees ([consumer.ftc.gov](https://consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam)).
   - *Open:* Credit lock vs. freeze legal/cost differences; direct bureau & ChexSystems freeze URLs; verifying real toll bills; spotting/disputing hidden bank/mortgage fees; fate of 2026 CFPB review & Senate bill.
 - **PFAS & Drinking Water:**
   - *Health & Rules (in flux):* "Forever chemicals" barely break down; linked to cancer, thyroid/immune/developmental harm, high cholesterol. SDWA skips private wells (13% of U.S. homes). EPA's April 2024 rule set limits on six PFAS (secondary summary: PFOA/PFOS at **4.0 ppt**, April 2029 deadline). On **May 18, 2026**, EPA proposed rescinding limits for PFHxS, PFNA, GenX, and Hazard Index mixtures, plus letting utilities seek a **2-year extension to 2031** for PFOA/PFOS (with short-term mitigation at **≥12 ppt**) (US EPA; Harvard EELP).
